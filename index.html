@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root { --tg-bg: var(--tg-theme-bg-color); --tg-text: var(--tg-theme-text-color); --tg-hint: var(--tg-theme-hint-color); --tg-link: var(--tg-theme-link-color); }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--tg-bg); color: var(--tg-text); margin: 0; padding: 15px; }
+        .header { text-align: center; padding: 20px 0; }
+        .header h1 { margin: 0; font-size: 24px; color: var(--tg-link); }
+        .product-card { background: var(--tg-theme-secondary-bg-color); border-radius: 16px; padding: 20px; margin-bottom: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid rgba(255,255,255,0.1); }
+        .price { font-size: 20px; font-weight: bold; margin: 10px 0; display: block; }
+        .features { text-align: left; font-size: 14px; color: var(--tg-hint); margin-bottom: 15px; }
+        button { background: #0088cc; color: white; border: none; width: 100%; padding: 14px; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+        button:active { transform: scale(0.98); opacity: 0.9; }
+    </style>
+</head>
+<body>
+    <div class="header"><h1>🤖 AI ULTRA HUB</h1><p>Все нейросети в одном приложении</p></div>
+    
+    <div class="product-card">
+        <h3>Подписка PRO (Месяц)</h3>
+        <div class="features">• GPT-4o (Код и Текст)<br>• Midjourney v7 (Фото)<br>• Озвучка текста (TTS)<br>• Генерация презентаций</div>
+        <span class="price">⭐ 200 Stars</span>
+        <button onclick="pay(200, 'month')">Активировать</button>
+    </div>
+
+    <div class="product-card">
+        <h3>VIP Доступ (Год)</h3>
+        <div class="features">• Все функции PRO без лимитов<br>• Доступ к Claude 4.5 Opus<br>• Приоритетная поддержка</div>
+        <span class="price">⭐ 1800 Stars</span>
+        <button onclick="pay(1800, 'year')" style="background: linear-gradient(45deg, #0088cc, #00c6ff);">Получить выгоду -40%</button>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+        function pay(amount, id) {
+            tg.sendData(JSON.stringify({action: "payment", stars: amount, type: id}));
+            tg.close();
+        }
+    </script>
+</body>
+</html>
